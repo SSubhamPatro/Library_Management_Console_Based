@@ -1,3 +1,4 @@
+
 package com.bookManager;
 
 import java.util.List;
@@ -33,6 +34,72 @@ public class User extends Credential {
 
 	public void displayBooks() {
 		library.displayBooks();
+	}
+
+	public void displayBookByTitle(String title) {
+
+		library.displayBookByTitle(title);
+
+	}
+
+	public void returnBook(Book book, int qty) {
+
+		int quantity = book.getQuantity();
+
+		System.out.println(book.getName() + " book current stock : " + quantity);
+
+		System.out.println(qty + " numbers of book are return by " + USER_NAME);
+
+		System.out.println("Updated stock : " + (quantity + qty));
+
+		book.setQuantity(quantity + qty);
+
+	}
+
+	public void borrowBook(String title, int qty) {
+
+		Book book = searchBookByTitle(title);
+
+		if (book != null) {
+
+			int quantity = book.getQuantity();
+
+			System.out.println(title + " book current stock : " + quantity);
+
+			if (book.getQuantity() >= qty) {
+
+				System.out.println(qty + " numbers of book borrowed by " + USER_NAME);
+
+				System.out.println("Remainning stock : " + (quantity - qty));
+
+				book.setQuantity(quantity - qty);
+
+				try {
+
+					Thread.sleep(3000);
+
+				} catch (InterruptedException e) {
+
+					e.printStackTrace();
+
+				}
+
+				System.out.println("Returing book....");
+
+				returnBook(book, qty);
+
+			} else {
+
+				System.out.println("Sorry!! Stock is not available");
+
+			}
+
+		} else {
+
+			System.out.println("Book not found!!!");
+
+		}
+
 	}
 
 }

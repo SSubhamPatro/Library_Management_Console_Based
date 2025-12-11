@@ -21,40 +21,45 @@ public class TesterBookManager {
 		Admin admin = new Admin(management);
 		User user = new User(management);
 		mainLoop: while (true) {
-			System.out.println(BLUE+"Library Management System"+RESET);
-			System.out.println(PURPLE+"============================="+RESET);
-			System.out.println(CYAN+"1. Admin Login"+RESET);
-			System.out.println(CYAN+"2. User Login"+RESET);
-			System.out.println(CYAN+"3. Exit"+RESET);
-			System.out.println(YELLOW+"Enter Your Choice: "+RESET);
+			System.out.println(BLUE + "Library Management System" + RESET);
+			System.out.println(PURPLE + "=============================" + RESET);
+			System.out.println(CYAN + "1. Admin Login" + RESET);
+			System.out.println(CYAN + "2. User Login" + RESET);
+			System.out.println(CYAN + "3. Exit" + RESET);
+			System.out.println(YELLOW + "Enter Your Choice: " + RESET);
 			int choiceToLogin = Integer.parseInt(sc.nextLine());
 			switch (choiceToLogin) {
 
 			case 1: {
-				System.out.println(UNDERLINE+"Enter The User Name:"+RESET);
+				System.out.println(UNDERLINE + "Enter The User Name:" + RESET);
 				String adminUsername = sc.nextLine();
 				System.out.println("Enter The Password: ");
 				String adminPassword = sc.nextLine();
 
-				if (Admin.USER_NAME.equalsIgnoreCase(adminUsername) && Admin.PASSWORD.equalsIgnoreCase(adminPassword)) {
+				if (Admin.USER_NAME.equals(adminUsername) && Admin.PASSWORD.equals(adminPassword)) {
 					adminMenu: while (true) {
-						System.out.println("Welcome To Admin DashBoard: " + Admin.USER_NAME);
+						System.out.println("\nWelcome To Admin DashBoard: " + Admin.USER_NAME);
 						System.out.println("=====================================================");
 						System.out.println("1.Add Book Details:");
-						System.out.println("2.Remove Book");
+						System.out.println("2.Remove Book By Title");
 						System.out.println("3.Search Book By Title");
 						System.out.println("4.Search Book By ISBN");
 						System.out.println("5.Search Book By Author");
 						System.out.println("6.Search Book By Genre");
-						System.out.println("7.Display Books");
-						System.out.println("8.Returning To Main Menu");
-						System.out.println("========================");
+						System.out.println("7.Update Book Title");
+						System.out.println("8.Update Book Author");
+						System.out.println("9.Update Book Quantity");
+						System.out.println("10.Update Book Genre");
+						System.out.println("11.Display Books");
+						System.out.println("12.Display Single Book Info.");
+						System.out.println("13.Returning To Main Menu");
+						System.out.println("=====================================================");
 
 						System.out.println("Enter Your Choice:");
 						int adminChoice = Integer.parseInt(sc.nextLine());
 
 						switch (adminChoice) {
-						case 1: {
+						case 1 -> {
 							System.out.println("Enter The Book Title:");
 							String title = sc.nextLine();
 							System.out.println("Enter The Book Author:");
@@ -67,17 +72,16 @@ public class TesterBookManager {
 							int quantity = Integer.parseInt(sc.nextLine());
 							book = new Book(title, author, ISBN, genre, quantity);
 							admin.addBook(book);
-							break;
 						}
 
-						case 2: {
+						case 2 -> {
 							System.out.println("Do You Really Want To Remove The Book Yes/No: ");
 							String option = sc.nextLine();
 							if ("yes".equalsIgnoreCase(option)) {
 
 								System.out.println("Enter The Book Title Which You Want To Remove:");
 								String title = sc.nextLine();
-								boolean removeBook = admin.removeBook(title);
+								boolean removeBook = admin.removeBookByTitle(title);
 								if (!removeBook) {
 									System.out.println(title + " Book Is Not Avaliable");
 								} else {
@@ -89,53 +93,80 @@ public class TesterBookManager {
 								continue adminMenu; // NOT exit
 								// break;
 							}
-							break;
 						}
-						case 3: {
+						case 3 -> {
 							System.out.println("Enter The Title To Search The Book:");
 							String title = sc.nextLine();
 
 							Book searchBookByTitle = admin.searchBookByTitle(title);
 							System.out.println(searchBookByTitle);
 
-							break;
 						}
-						case 4: {
+						case 4 -> {
 							System.out.println("Enter The ISBN To Search The Book:");
 							String ISBN = sc.nextLine();
 
 							Book searchBookByTitle = admin.searchBookByISBN(ISBN);
 							System.out.println(searchBookByTitle);
 
-							break;
 						}
-						case 5: {
+						case 5 -> {
 							System.out.println("Enter The Author To Search The Book:");
 							String author = sc.nextLine();
 
 							List<Book> searchBookByAuthor = admin.searchBookByAuthor(author);
 							searchBookByAuthor.forEach(System.out::println);
-							break;
 						}
-						case 6: {
+						case 6 -> {
 							System.out.println("Enter The Genre To Search The Book:");
 							String genre = sc.nextLine();
 
 							List<Book> searchBookByGenre = admin.searchBookByGenre(genre);
 							searchBookByGenre.forEach(System.out::println);
-							break;
+						}
+						case 7 -> {
+							System.out.println("Enter Book ISBN which you want to update: ");
+							String ISBN = sc.nextLine();
+							System.out.println("Enter new title: ");
+							String title = sc.nextLine();
+							admin.updateBook_Title(ISBN, title);
+						}
+						case 8 -> {
+							System.out.println("Enter Book ISBN which you want to update: ");
+							String ISBN = sc.nextLine();
+							System.out.println("Enter new author: ");
+							String author = sc.nextLine();
+							admin.updateBook_Author(ISBN, author);
+						}
+						case 9 -> {
+							System.out.println("Enter Book ISBN which you want to update: ");
+							String ISBN = sc.nextLine();
+							System.out.println("Enter new quantity: ");
+							int qty = Integer.parseInt(sc.nextLine());
+							admin.updateBook_Quantity(ISBN, qty);
+						}
+						case 10 -> {
+							System.out.println("Enter Book ISBN which you want to update: ");
+							String ISBN = sc.nextLine();
+							System.out.println("Enter new genre: ");
+							String genre = sc.nextLine();
+							admin.updateBook_Genre(ISBN, genre);
 						}
 
-						case 7: {
-							System.out.println("All The Books");
+						case 11 -> {
+							System.out.println("Displaying All Books");
 							admin.displayBooks();
-							break;
 						}
-						case 8: {
+						case 12 -> {
+							System.out.println("Enter Book title which you want to view: ");
+							String title = sc.nextLine();
+							admin.displayBookByTitle (title);
+						}
+						case 13 -> {
 							System.out.println("Returning to Main Menu...");
-							continue adminMenu; // break only admin loop
+							continue mainLoop; // go back to login menu
 						}
-						default: {
+						default -> {
 							throw new InvalidInputException("Inavlid Input");
 						}
 
@@ -144,7 +175,7 @@ public class TesterBookManager {
 					}
 				} else {
 					System.out.println("Invalid Admin Username/Password. Try Again!");
-					continue mainLoop; // go back to login menu
+					continue mainLoop; // back to login menu
 				}
 			}
 
@@ -154,10 +185,10 @@ public class TesterBookManager {
 				System.out.println("Enter The Password: ");
 				String userPassword = sc.nextLine();
 
-				if (User.USER_NAME.equalsIgnoreCase(userUsername) && User.PASSWORD.equalsIgnoreCase(userPassword)) {
+				if (User.USER_NAME.equals(userUsername) && User.PASSWORD.equals(userPassword)) {
 
-					userMenu: while (true) {
-						System.out.println("Welocme To User DashBoard " + User.USER_NAME);
+					 while (true) {
+						System.out.println("\nWelocme To User DashBoard " + User.USER_NAME);
 						System.out.println("=====================================================");
 
 						System.out.println("1.Search Book By Title");
@@ -165,58 +196,68 @@ public class TesterBookManager {
 						System.out.println("3.Search Book By Author");
 						System.out.println("4.Search Book By Genre");
 						System.out.println("5.Display Books");
-						System.out.println("6.Returning To Main Menu");
+						System.out.println("6.Display Single Book Info.");
+						System.out.println("7.Borrow book based on title.");
+						System.out.println("8.Returning To Main Menu");
+						System.out.println("=====================================================");
 
 						System.out.println("Enter Your Choice");
 						int userChoice = Integer.parseInt(sc.nextLine());
 
 						switch (userChoice) {
 
-						case 1: {
+						case 1 -> {
 
 							System.out.println("Enter The Title To Search The Book:");
 							String title = sc.nextLine();
 
 							Book searchBookByTitle = user.searchBookByTitle(title);
 							System.out.println(searchBookByTitle);
-							break;
 						}
-						case 2: {
+						case 2 -> {
 							System.out.println("Enter The ISBN To Search The Book:");
 							String ISBN = sc.nextLine();
 
 							Book searchBookByTitle = user.searchBookByISBN(ISBN);
 							System.out.println(searchBookByTitle);
 
-							break;
 						}
-						case 3: {
+						case 3 -> {
 							System.out.println("Enter The Author To Search The Book:");
 							String author = sc.nextLine();
 
 							List<Book> searchBookByAuthor = user.searchBookByAuthor(author);
 							searchBookByAuthor.forEach(System.out::println);
-							break;
 						}
 
-						case 4: {
+						case 4 -> {
 							System.out.println("Enter The Genre To Search The Book:");
 							String genre = sc.nextLine();
 
 							List<Book> searchBookByGenre = user.searchBookByGenre(genre);
 							searchBookByGenre.forEach(System.out::println);
-							break;
 						}
-						case 5: {
+						case 5 -> {
 							System.out.println("All The Books");
 							user.displayBooks();
-							break;
 						}
-						case 6: {
+						case 6 -> {
+							System.out.println("Enter Book title which you want to view: ");
+							String title = sc.nextLine();
+							user.displayBookByTitle(title);
+						}
+						case 7 -> {
+							System.out.println("Enter Book title which you want to borrow: ");
+							String title = sc.nextLine();
+							System.out.println("Enter how many book you want to borrow: ");
+							int qty = Integer.parseInt(sc.nextLine());
+							user.borrowBook(title, qty);
+						}
+						case 8 -> {
 							System.out.println("Returning to Main Menu...");
-							break userMenu;
+							continue mainLoop;// back to main loop
 						}
-						default: {
+						default -> {
 							throw new InvalidInputException("Inavlid Input");
 						}
 
@@ -225,14 +266,14 @@ public class TesterBookManager {
 					}
 				} else {
 					System.out.println("Invalid User Username/Password. Try Again!");
-					continue mainLoop; // goes back to the top of while(true)
+					continue mainLoop; // back to login menu
 
 				}
 			}
 
 			case 3: {
 				System.out.println("Thank You For The Coming To Our Library Universe!!");
-				return;
+				return; //terminating main
 			}
 			default: {
 				throw new InvalidInputException("Inavlid Input");
